@@ -1,3 +1,6 @@
+import matplotlib.pyplot as plt
+
+
 rapid=[
         ("2026-11-13" ,"Rapid" ,"P1",0),
         ("2026-11-13" ,"Rapid" ,"P2",1),
@@ -74,3 +77,13 @@ rezultat=""
 for litera in text:
     rezultat=litera + rezultat
 print(rezultat)
+
+import pandas as pd
+df= pd.DataFrame(all_matches, columns=["date", "opponent","player","goals"])
+
+totals_pd=df.groupby("player")["goals"].sum()
+print(totals_pd)
+
+totals_pd.plot(kind="bar")
+plt.savefig("goals_per_player.png")
+plt.show()
