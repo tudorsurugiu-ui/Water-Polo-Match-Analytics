@@ -82,8 +82,11 @@ import pandas as pd
 df= pd.DataFrame(all_matches, columns=["date", "opponent","player","goals"])
 
 totals_pd=df.groupby("player")["goals"].sum()
+totals_sorted=totals_pd.sort_values(ascending=False)
 print(totals_pd)
 
-totals_pd.plot(kind="bar")
+totals_sorted.plot(kind="bar")
+plt.title("Goals per player in the U20 Romanian water polo championship 2026-27")
+plt.ylabel("Goals")
 plt.savefig("goals_per_player.png")
 plt.show()
